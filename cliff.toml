@@ -42,7 +42,7 @@ https://github.com/{{ remote.github.owner }}/{{ remote.github.repo }}
 ### 贡献者
 
 {% for contributor in github.contributors %}\
-* @{{ contributor.username }}{% if contributor.pr_number %} [#{{ contributor.pr_number }}]({{ self::remote_url() }}/pull/{{ contributor.pr_number }}){% endif %}
+* @{{ contributor.username }}{% for pr_number in contributor.pr_numbers %} [#{{ pr_number }}]({{ self::remote_url() }}/pull/{{ pr_number }}){% endfor %}
 {% endfor %}\
 {% endif %}
 """
