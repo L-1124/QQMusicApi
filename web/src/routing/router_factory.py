@@ -206,7 +206,7 @@ def _build_endpoint_signature(
             param.alias or param.name,
             inspect.Parameter.POSITIONAL_OR_KEYWORD,
             annotation=Annotated[
-                external_param_annotation(param),
+                external_param_annotation(param),  # ty: ignore[invalid-type-form]
                 Path(description=param.description or param_docs.get(param.name) or param.name),
             ],
         )
@@ -217,7 +217,7 @@ def _build_endpoint_signature(
             inspect.Parameter(
                 "query",
                 inspect.Parameter.POSITIONAL_OR_KEYWORD,
-                annotation=Annotated[query_model, Query()],
+                annotation=Annotated[query_model, Query()],  # ty: ignore[invalid-type-form]
             )
         )
     if body_model is not None:

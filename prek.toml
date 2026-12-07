@@ -57,12 +57,13 @@ files = '\.(py|pyi)$'
 stages = ["pre-commit"]
 
 [[repos.hooks]]
-id = "pyrefly"
-name = "pyrefly"
-entry = "uv run pyrefly check"
+id = "ty"
+name = "ty"
+entry = "uv run --group web ty check"
 language = "system"
-files = '\.(py|pyi)$'
-stages = ["pre-commit"]
+files = '(\.(py|pyi)$|^(pyproject\.toml|uv\.lock|prek\.toml)$)'
+pass_filenames = false
+stages = ["pre-commit", "pre-push"]
 
 [[repos.hooks]]
 id = "docs-build"

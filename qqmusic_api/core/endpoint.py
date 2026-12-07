@@ -92,12 +92,12 @@ def _preserve_endpoint_signature(
     return_annotation: Any,
 ) -> None:
     """保留端点参数签名并公开转换后的返回类型."""
-    wrapper.__name__ = func.__name__
-    wrapper.__qualname__ = func.__qualname__
+    wrapper.__name__ = func.__name__  # ty: ignore[missing-attribute]
+    wrapper.__qualname__ = func.__qualname__  # ty: ignore[missing-attribute]
     wrapper.__module__ = func.__module__
     wrapper.__doc__ = func.__doc__
     wrapper.__annotations__ = {**func.__annotations__, "return": return_annotation}
-    wrapper.__signature__ = inspect.signature(func).replace(return_annotation=return_annotation)  # type: ignore[attr-defined]
+    wrapper.__signature__ = inspect.signature(func).replace(return_annotation=return_annotation)  # ty: ignore[missing-attribute]
 
 
 @overload
@@ -212,7 +212,7 @@ def cgi_endpoint(
         def wrapped(*args: P.args, **kwargs: P.kwargs) -> Any:
             if not args:
                 raise TypeError("CGI endpoint 必须作为 ApiModule 实例方法调用")
-            data = func(*args, **kwargs)
+            data = func(*args, **kwargs)  # ty: ignore[invalid-argument-type]
             if not isinstance(data, CgiRequestData):
                 raise TypeError(f"CGI endpoint 方法必须返回 CgiRequestData, 实际返回了 {type(data).__name__}")
 
@@ -253,14 +253,14 @@ def cgi_endpoint(
 
         model = response_model if response_model is not None else dict[str, Any]
         if item_type is not None:
-            return_type: Any = ItemPaginatedCgiRequest[model, item_type]
+            return_type: Any = ItemPaginatedCgiRequest[model, item_type]  # ty: ignore[invalid-type-form]
         elif pager:
-            return_type = PaginatedCgiRequest[model]
+            return_type = PaginatedCgiRequest[model]  # ty: ignore[invalid-type-form]
         else:
-            return_type = CgiRequest[model]
+            return_type = CgiRequest[model]  # ty: ignore[invalid-type-form]
 
         _preserve_endpoint_signature(wrapped, func, return_type)
-        wrapped.meta = meta  # type: ignore[attr-defined]
+        wrapped.meta = meta  # ty: ignore[missing-attribute]
         return wrapped
 
     return decorator
@@ -321,7 +321,7 @@ def http_endpoint(
         def wrapped(*args: P.args, **kwargs: P.kwargs) -> Any:
             if not args:
                 raise TypeError("HTTP endpoint 必须作为 ApiModule 实例方法调用")
-            data = func(*args, **kwargs)
+            data = func(*args, **kwargs)  # ty: ignore[invalid-argument-type]
             if not isinstance(data, HttpRequestData):
                 raise TypeError(f"HTTP endpoint 方法必须返回 HttpRequestData, 实际返回了 {type(data).__name__}")
             selected = data.meta or meta
@@ -344,12 +344,12 @@ def http_endpoint(
         if is_raw:
             return_type: Any = HttpRequest[RawPayload]
         elif response_model is not None:
-            return_type = HttpRequest[response_model]
+            return_type = HttpRequest[response_model]  # ty: ignore[invalid-type-form]
         else:
             return_type = HttpRequest[dict[str, Any]]
 
         _preserve_endpoint_signature(wrapped, func, return_type)
-        wrapped.meta = meta  # type: ignore[attr-defined]
+        wrapped.meta = meta  # ty: ignore[missing-attribute]
         return wrapped
 
     return decorator

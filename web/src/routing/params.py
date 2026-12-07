@@ -85,7 +85,9 @@ def int_enum_validator(enum_type: type[IntEnumT]) -> Callable[[Any], IntEnumT]:
 def int_enum_param(enum_type: type[IntEnumT]) -> Any:
     """返回可用于 Pydantic 字段的 IntEnum 参数注解."""
     return Annotated[
-        enum_type, BeforeValidator(int_enum_validator(enum_type)), WithJsonSchema(int_enum_schema(enum_type))
+        enum_type,  # ty: ignore[invalid-type-form]
+        BeforeValidator(int_enum_validator(enum_type)),
+        WithJsonSchema(int_enum_schema(enum_type)),
     ]
 
 
@@ -128,7 +130,9 @@ def path_enum_validator(enum_type: type[EnumT]) -> Callable[[Any], EnumT]:
 def path_enum_param(enum_type: type[EnumT]) -> Any:
     """返回可用于 Pydantic 字段的路径枚举参数注解."""
     return Annotated[
-        enum_type, BeforeValidator(path_enum_validator(enum_type)), WithJsonSchema(path_enum_schema(enum_type))
+        enum_type,  # ty: ignore[invalid-type-form]
+        BeforeValidator(path_enum_validator(enum_type)),
+        WithJsonSchema(path_enum_schema(enum_type)),
     ]
 
 

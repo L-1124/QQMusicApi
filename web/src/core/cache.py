@@ -99,7 +99,7 @@ class RedisBackend:
     def __init__(self, url: str, prefix: str = "qqapi:") -> None:
         """初始化 Redis 连接."""
         try:
-            from redis.asyncio import Redis  # type: ignore[import]
+            from redis.asyncio import Redis  # ty: ignore[import-not-found]
         except ImportError as exc:
             raise RuntimeError(
                 "RedisBackend requires the optional 'redis' package. "

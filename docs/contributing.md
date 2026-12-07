@@ -42,7 +42,7 @@ uv run pytest
 
 # 运行 Ruff 与类型检查
 uv run ruff check qqmusic_api tests
-uv run pyrefly check
+uv run --group web ty check
 
 # 按当前 prek 配置执行全部检查
 uv run prek run --all-files
@@ -74,7 +74,7 @@ uv run mkdocs serve
 * 代码风格遵循 [Google Python Style](https://google.github.io/styleguide/pyguide.html)
 * 代码格式遵循 [PEP8](https://www.python.org/dev/peps/pep-0008/)
 * Lint 使用 [Ruff](https://docs.astral.sh/ruff/)
-* 类型检查使用 `pyrefly`
+* 类型检查使用 [ty](https://docs.astral.sh/ty/)，覆盖 Python 库、测试和 Web 服务。
 
 ## 代码注释
 

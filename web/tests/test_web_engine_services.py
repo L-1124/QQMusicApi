@@ -236,7 +236,7 @@ def test_module_registry_resolves_routes_and_binds_executor() -> None:
     with pytest.raises(KeyError, match="未知的模块类型"):
         create_module("unknown_module_name", executor)
     with pytest.raises(TypeError, match="不支持的模块类型"):
-        create_module(12345, executor)  # type: ignore[arg-type]
+        create_module(12345, executor)  # ty: ignore[no-matching-overload]
 
 
 @pytest.mark.asyncio

@@ -486,7 +486,7 @@ def test_endpoint_invalid_return_type_validation():
     )
     def sample_invalid_cgi(self) -> CgiRequestData:
         """错误返回类型方法."""
-        return {"param": {}}  # type: ignore[return-value]
+        return {"param": {}}  # ty: ignore[invalid-explicit-return]
 
     class SampleApi(ApiModule):
         """测试模块."""

@@ -172,7 +172,7 @@ def test_parse_cgi_item_allow_with_parse_on_allow_builds_model():
         (104401, CredentialExpiredError),
     ],
 )
-def test_parse_cgi_item_known_error_codes(code: int, expected_type: type):
+def test_parse_cgi_item_known_error_codes(code: int, expected_type: type[CgiApiException]):
     """测试已知业务码映射到对应异常类型."""
     with pytest.raises(expected_type) as exc_info:
         parse_cgi_item(make_cgi_sub(code=code))
@@ -265,7 +265,7 @@ def test_snapshot_payload_is_frozen():
 
     payload = snapshot_payload(StubResponse({"ok": True}))
     with pytest.raises(dataclasses.FrozenInstanceError):
-        payload.content = b"x"  # type: ignore[reportAttributeIssue]
+        payload.content = b"x"  # ty: ignore[invalid-assignment]
 
 
 # parse_http_response

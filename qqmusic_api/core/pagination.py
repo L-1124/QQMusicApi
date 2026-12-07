@@ -539,7 +539,8 @@ class ItemMixin(ABC, Generic[RequestResultT, ItemT_co]):
                 break
             yield item
 
-    async def collect_items(self, limit: int | None = None) -> list[ItemT_co]:
+    # 列表是新建的, 修改它不会影响请求对象或后续结果.
+    async def collect_items(self, limit: int | None = None) -> list[ItemT_co]:  # ty: ignore[invalid-generic-class]
         """执行请求并提取指定数量的条目返回列表.
 
         Args:
@@ -682,7 +683,8 @@ class ItemPaginatedMixin(PaginatedMixin[RequestResultT], ItemMixin[RequestResult
                 yield item
                 total_yielded += 1
 
-    async def collect_items(self, limit: int | None = None) -> list[ItemT_co]:
+    # 列表是新建的, 修改它不会影响请求对象或后续结果.
+    async def collect_items(self, limit: int | None = None) -> list[ItemT_co]:  # ty: ignore[invalid-generic-class]
         """收集跨页展开的数据项为列表.
 
         Args:

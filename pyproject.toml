@@ -74,8 +74,8 @@ helper = [
 ]
 linting = [
   "prek>=0.3.5",
-  "pyrefly>=0.56.0",
   "ruff>=0.15.6",
+  "ty==1.0.0",
 ]
 testing = [
   "pytest>=9.0.2",
@@ -101,13 +101,6 @@ packages = ["qqmusic_api"]
 
 [tool.hatch.version]
 path = "qqmusic_api/__init__.py"
-
-[tool.pyrefly]
-python-version = "3.10"
-
-[tool.pyright]
-venv = ".venv"
-typeCheckingMode = "basic"
 
 [tool.pytest]
 addopts = ["-rxXs"]

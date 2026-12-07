@@ -203,7 +203,7 @@ async def test_phone_authorize_returns_controlled_error(client: Client) -> None:
 async def test_validate_result_raises_specific_subclass(
     monkeypatch: pytest.MonkeyPatch,
     code: int,
-    expected_type: type,
+    expected_type: type[LoginError],
     expected_message: str | None,
 ) -> None:
     """测试 _validate_result 按错误码抛出对应子类异常."""

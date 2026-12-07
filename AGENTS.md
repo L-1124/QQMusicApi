@@ -11,7 +11,7 @@
 * 安装依赖：`uv sync`
 * 运行 Python 测试：`uv run pytest`
 * 运行 Ruff 检查：`uv run ruff check qqmusic_api tests`
-* 运行 Pyrefly 检查：`uv run pyrefly check`
+* 运行 ty 检查：`uv run --group web ty check`
 * 运行 Docs 构建：`uv run zensical build`
 * 本地预提交检查：`uv run prek run --all-files`
 
@@ -42,7 +42,7 @@
 * 测试函数必须包含单行中文 docstring（英文标点）。
 * `Args` / `Returns` / `Yields` / `Raises` 按需提供。
 * 仅描述可观察行为，禁止描述实现细节。
-* 类型检查以 `pyrefly` 为准，不使用 `basedpyright`。
+* 类型检查以 `ty` 为准。
 
 ### docs/
 

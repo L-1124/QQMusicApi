@@ -9,7 +9,7 @@ from contextlib import suppress
 from pathlib import Path
 
 try:
-    import tomllib  # type: ignore
+    import tomllib  # ty: ignore[import-not-found]
 except ModuleNotFoundError:  # pragma: no cover - Python 3.10 fallback
     import tomli as tomllib
 

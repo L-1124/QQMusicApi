@@ -277,7 +277,7 @@ def test_request_scope_is_frozen() -> None:
     """测试 RequestScope 不可变, 字段赋值抛出 FrozenInstanceError."""
     scope = RequestScope(credential=Credential(), platform=Platform.WEB)
     with pytest.raises(dataclasses.FrozenInstanceError):
-        scope.platform = Platform.ANDROID  # type: ignore[reportAttributeIssue]
+        scope.platform = Platform.ANDROID  # ty: ignore[invalid-assignment]
 
 
 async def test_concurrent_request_scopes_are_isolated():
