@@ -215,6 +215,7 @@ class SearchByTypeResponse(Response):
     nextpage: int = Field(json_schema_extra={"jsonpath": "$.meta.nextpage"})
     estimate_sum: int = Field(json_schema_extra={"jsonpath": "$.meta.estimate_sum"})
     total_num: int = Field(json_schema_extra={"jsonpath": "$.meta.sum"})
+    # TODO: 为各分类列表字段补充 default_factory=list; audio_alum 存在拼写笔误 (应为 audio_album, 需注意兼容性).
     song: list[SongSearch] = Field(
         json_schema_extra={"jsonpath": "$.body.item_song"},
     )

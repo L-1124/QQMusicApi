@@ -19,4 +19,5 @@ jobs:
       - name: Install the project
         run: uv sync --group testing
       - name: Run tests 3.10
+        # TODO: 安装 web 依赖组并将 web/tests 纳入 CI 测试执行.
         run: uv run --frozen pytest

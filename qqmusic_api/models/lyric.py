@@ -44,6 +44,7 @@ class GetLyricResponse(Response):
     @model_validator(mode="before")
     @classmethod
     def _decrypt_lyrics(cls, data: dict) -> dict:
+        # TODO: 先校验 isinstance(data, dict) 并复制字典后再解密赋值, 避免非字典输入崩溃及原地修改调用方入参.
         target_fields = ("lyric", "trans", "roma", "singingAnnotationsLyric")
         for field in target_fields:
             value = data.get(field)
@@ -81,6 +82,7 @@ class MultiStyleLyricItem(Response):
     @model_validator(mode="before")
     @classmethod
     def _decrypt_lyric(cls, data: dict) -> dict:
+        # TODO: 先校验 isinstance(data, dict) 并复制字典后再解密赋值, 避免非字典输入崩溃及原地修改调用方入参.
         value = data.get("lyric")
         if value and isinstance(value, str):
             with contextlib.suppress(ValueError, TypeError):

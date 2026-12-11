@@ -63,6 +63,7 @@ async def configured_credential_for_api(
 def credential_from_cookies(request: Request) -> Credential:
     """从请求 Cookie 提取 Credential."""
     cookies = request.cookies
+    # TODO: 补充提取 encrypt_uin (encryptUin) 与 login_type (loginType), 否则 fav_songlist 等接口对 Cookie 用户失效.
     musicid = cookies.get("musicid")
     musickey = cookies.get("musickey")
     openid = cookies.get("openid")

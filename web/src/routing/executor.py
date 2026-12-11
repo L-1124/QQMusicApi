@@ -263,6 +263,7 @@ async def _refresh_pool_credential(
 def _wrap_success(result: Any) -> Any:
     if isinstance(result, ApiResponse | Response):
         return result
+    # TODO: 区分写操作布尔结果与读接口布尔返回值 (如 check_expired), 避免读接口返回 False 时被包装为操作失败.
     if isinstance(result, bool):
         return success_response(None) if result else ApiResponse(code=-1, msg="操作失败")
     return success_response(result)

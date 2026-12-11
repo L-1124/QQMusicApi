@@ -245,6 +245,7 @@ def parse_http_response(
     """
     ensure_http_success(response)
 
+    # TODO: 当声明了 response_model 但响应非合法 JSON 时, 回退返回 str/bytes 会破坏返回类型契约, 应抛出 ApiDataError.
     try:
         parsed = response.json()
     except Exception:

@@ -241,6 +241,7 @@ class SearchApi(ApiModule):
         highlight: bool = True,
     ) -> ItemPaginatedCgiRequest[SearchByTypeResponse, dict[str, Any]]: ...
 
+    # TODO: 补充接收宽泛 search_type: int | SearchType 的兜底 @overload, 支持传入动态枚举变量.
     @cgi_endpoint(
         key="search.search_by_type",
         module="music.search.SearchCgiService",

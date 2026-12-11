@@ -477,6 +477,7 @@ class UserApi(ApiModule):
             lastid: 分页游标.
             credential: 登录凭证.
         """
+        # TODO: 校验非法 cmd/id_type 并抛出 ValueError 而非 KeyError, 建议与 add_dislike/cancel_dislike 统一枚举类型.
         lastid_fields = {2: "SingersLastid", 3: "SongLastid", 4: "StyleLastid"}
         param: dict[str, Any] = {"Cmd": cmd, "Page": page}
         if lastid:

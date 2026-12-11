@@ -438,6 +438,7 @@ class NiquestsTransport:
                         raise
 
             lazy_pairs = [(position, response) for position, response in submitted if getattr(response, "lazy", False)]
+            # TODO: gather 在任一子流超时或异常时会提前中断, _fail_unresolved 会误伤同分块内其余尚未就绪的正常慢请求.
             if lazy_pairs:
                 try:
                     await self._client.gather(*[response for _, response in lazy_pairs])

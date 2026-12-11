@@ -113,6 +113,7 @@ class Credential(BaseModel):
 
     def is_expired(self) -> bool:
         """检查凭据是否过期."""
+        # TODO: 手动通过 Cookie 构造凭证时 musickey_create_time 与 key_expires_in 均为 0, 当前逻辑会恒判定为已过期.
         import time
 
         current_time = int(time.time())
@@ -138,6 +139,7 @@ class Response(BaseModel):
     @model_validator(mode="before")
     @classmethod
     def _extract_jsonpath_fields(cls, data: Any) -> Any:
+        # TODO: 按类预编译并缓存含 jsonpath 的字段列表, 无 jsonpath 字段的子模型跳过 dict.copy() 与字段遍历以降低开销.
         if not isinstance(data, dict):
             return data
 

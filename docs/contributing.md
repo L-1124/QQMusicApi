@@ -59,6 +59,8 @@ uv run zensical build
 
 ### 在线文档
 
+<!-- TODO: 文档工具已迁移至 zensical, 更新为 uv run zensical serve -->
+
 ```bash
 uv run mkdocs serve
 ```

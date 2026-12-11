@@ -126,6 +126,7 @@ class Client:
 
         self._publish_send_stream: MemoryObjectSendStream | None = None
         self._publish_receive_stream: MemoryObjectReceiveStream | None = None
+        # TODO: _pending_subacks 在事件循环线程增删并在 Paho 线程遍历 (_fail_pending_subacks), 需加线程锁保护.
         self._pending_subacks: dict[int, _PendingSuback] = {}
 
         self._closing = False
@@ -469,6 +470,7 @@ class Client:
             ConnectionError: 握手或协议校验失败.
             MqttRedirectError: 超过最大重定向次数.
         """
+        # TODO: 在 connect 入口兜底采集 _event_loop_token, 避免未通过 async with 进入时丢失回调导致连接超时.
         await self.disconnect_ws_only()
 
         redirect_count = 0

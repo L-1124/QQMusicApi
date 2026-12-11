@@ -10,6 +10,7 @@ header = """
 """
 # template for the changelog body
 # https://keats.github.io/tera/docs/#introduction
+# TODO: 转义贡献者模板中 bot 用户名的 [bot], 避免与后方 [#PR] 相邻时触发 zensical/autorefs 未解析引用告警.
 body = """
 {%- macro remote_url() -%}
 https://github.com/{{ remote.github.owner }}/{{ remote.github.repo }}

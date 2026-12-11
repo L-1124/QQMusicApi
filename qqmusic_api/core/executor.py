@@ -384,6 +384,7 @@ class HttpExecutor:
             kwargs["cookies"] = cookies
 
         headers: dict[str, Any] = kwargs.get("headers") or {}
+        # TODO: Platform.WEB 的 UA 不依赖 device, 此处调用 get_device() 会触发不必要的设备生成与磁盘 I/O.
         if not any(name.lower() == "user-agent" for name in headers):
             device = await self._device_store.get_device()
             headers["User-Agent"] = self._version_policy.get_user_agent(Platform.WEB, device)

@@ -142,6 +142,7 @@ class QimeiManager:
                 status_code=status if isinstance(status, int) else -1,
             )
 
+        # TODO: 将空响应, JSON 解析失败与字段缺失统一封装为 ApiDataError, 避免泄漏原生 RuntimeError/JSONDecodeError.
         if response.content is None:
             raise RuntimeError("QIMEI response content is empty")
 

@@ -360,6 +360,7 @@ class MultiFieldContinuationStrategy(PagerStrategy[T_Resp_contra], Generic[T_Res
                 if (self.page_size is not None and count < self.page_size) or count == 0:
                     return False
 
+        # TODO: _cached_next_params 未校验 (params, response) 绑定且跨请求共享策略实例, 交错调用可能返回陈旧参数.
         self._cached_next_params = self._build_next_params_candidate(params, response)
         return self._cached_next_params is not None
 
@@ -616,6 +617,7 @@ class PaginatedMixin(ABC, Generic[RequestResultT]):
         Returns:
             管理当前请求翻页状态的异步分页器实例.
         """
+        # TODO: limit 默认 None 覆盖了 AsyncPager.DEFAULT_LIMIT (100), 导致无终止条件的接口翻页时仍可能无限拉取.
         return AsyncPager(self, limit=limit)
 
     async def collect(self, limit: int | None = None) -> list[RequestResultT]:

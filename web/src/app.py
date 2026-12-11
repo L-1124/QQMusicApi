@@ -47,6 +47,7 @@ _ERROR_RESPONSES: dict[int | str, dict[str, Any]] = {
 
 def _http_exception_message(exc: StarletteHTTPException) -> str:
     """返回稳定且面向调用方的 HTTP 错误说明."""
+    # TODO: 4xx 命中 _HTTP_ERROR_MESSAGES 时会覆盖自定义 exc.detail, 应仅在缺省英文短语或 5xx 时回退默认文案.
     if exc.status_code in _HTTP_ERROR_MESSAGES:
         return _HTTP_ERROR_MESSAGES[exc.status_code]
     if isinstance(exc.detail, str) and exc.detail:

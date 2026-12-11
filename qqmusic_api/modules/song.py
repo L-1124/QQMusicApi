@@ -333,6 +333,7 @@ class SongApi(ApiModule):
         if len(file_info) > self._GET_SONG_URLS_MAX_MID:
             raise ValueError(f"mid 数量不能超过 {self._GET_SONG_URLS_MAX_MID}, 当前为 {len(file_info)}")
 
+        # TODO: 综合检查 file_info 单项的 item.file_type 是否为 EncryptedSongFileType, 并拦截加密与非加密混传.
         encrypted = isinstance(file_type, EncryptedSongFileType)
         songmid: list[str] = []
         filename: list[str] = []
@@ -352,6 +353,7 @@ class SongApi(ApiModule):
             meta=EVKEY_META if encrypted else VKEY_META,
             credential=credential,
             param={
+                # TODO: str_musicid 为空时应回退至 str(resolved_credential.musicid), 避免仅提供 musicid 时传入空 uin.
                 "uin": resolved_credential.str_musicid,
                 "filename": filename,
                 "guid": get_guid(),

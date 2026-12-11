@@ -52,6 +52,8 @@ _ERROR_CODE = 1000, 104401, 104400, 20261, 20271, 20272, 20274, 20277, 20278, 20
 class LoginApi(ApiModule):
     """登录相关的 API."""
 
+    # TODO: allow_error_codes=_ERROR_CODE 会让未枚举的非 0 错误码在 parse_cgi_item 中提前抛出 CgiApiException,
+    #   导致 _validate_result 兜底分支与 refresh_credential 的 CredentialRefreshError 转换失效.
     def _validate_result(self, resp: dict[str, Any]) -> dict[str, Any]:
         code = resp.get("code", 0)
         data = resp.get("data", {})
@@ -227,6 +229,7 @@ class LoginApi(ApiModule):
             LoginRateLimitError: 操作过于频繁 (code=104604).
             LoginError: 其他登录业务异常.
         """
+        # TODO: 显式拦截 QRLoginType.MOBILE 并抛出明确异常, 避免误走 _check_qq_qr.
         if qrcode.qr_type == QRLoginType.WX:
             return await self._check_wx_qr(qrcode)
         return await self._check_qq_qr(qrcode)
@@ -708,6 +711,7 @@ class LoginApi(ApiModule):
         )
 
         location = authorize_payload.headers.get("Location", "")
+        # TODO: 当前正则依赖 code 参数后方存在 &, 若 code 位于 URL 末尾会匹配失败, 建议改用 urllib.parse.parse_qs.
         code_match = re.findall(r"(?<=code=)(.+?)(?=&)", location)
         if not code_match:
             raise ApiDataError("获取 code 失败")

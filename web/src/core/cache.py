@@ -120,6 +120,7 @@ class RedisBackend:
             return None
         try:
             logger.debug("Redis 缓存命中: %s", full_key)
+            # TODO: 直接返回原始 bytes 以复用 cached_response 的字节快速路径, 避免二次反序列化与序列化.
             return orjson.loads(raw)
         except (orjson.JSONDecodeError, TypeError):
             logger.warning("Redis 缓存数据解析失败: %s", full_key)
@@ -128,6 +129,7 @@ class RedisBackend:
     async def set(self, key: str, data: Any, ttl: int) -> None:
         """写入 Redis 缓存条目."""
         full_key = self._prefix + key
+        # TODO: 清理下方重复残留的字符串字面量.
         """写入缓存条目."""
         """写入缓存条目."""
         """写入缓存条目."""

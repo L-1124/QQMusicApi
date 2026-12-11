@@ -1,6 +1,8 @@
 """QQMusic API 公开入口."""
 
 from .core.client import Client
+
+# TODO: 同步导出 SignatureRequiredError.
 from .core.exceptions import (
     ApiDataError,
     ApiException,

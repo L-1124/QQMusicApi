@@ -65,6 +65,7 @@ class UserCreatedSonglistResponse(Response):
     """
 
     total: int
+    # TODO: 补充 default_factory=list, 否则上游返回空数组时 [*] 无匹配会触发 ValidationError.
     playlists: list[UserPlaylistSummary] = Field(json_schema_extra={"jsonpath": "$.v_playlist[*]"})
     deleted_ids: list[int] = Field(validation_alias="v_delTid")
     finished: bool = Field(validation_alias="bFinish")
@@ -171,6 +172,7 @@ class UserFavAlbumResponse(Response):
     total: int
     hasmore: int
     hide: bool
+    # TODO: 补充 default_factory=list, 否则上游返回空数组时 [*] 无匹配会触发 ValidationError.
     albums: list[UserFavAlbumItem] = Field(json_schema_extra={"jsonpath": "$.v_list[*]"})
     failed_album_ids: list[int] = Field(validation_alias="v_failAlbumId")
 

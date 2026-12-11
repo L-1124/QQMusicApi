@@ -46,6 +46,7 @@ class MvApi(ApiModule):
                     "uploader_uin",
                     "uploader_hasfollow",
                     "uploader_follower_num",
+                    # TODO: 移除下方重复的 uploader_hasfollow 字段.
                     "uploader_hasfollow",
                     "related_songs",
                 ],

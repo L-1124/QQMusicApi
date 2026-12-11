@@ -130,6 +130,7 @@ class RateLimitResult:
             "Retry-After": str(self.retry_after),
             "X-RateLimit-Limit": str(self.limit),
             "X-RateLimit-Remaining": str(self.remaining),
+            # TODO: X-RateLimit-Reset 当前基于 monotonic 时钟计算, 应改为标准 Unix 时间戳或窗口剩余秒数.
             "X-RateLimit-Reset": str(math.ceil(self.reset_at)),
         }
 
@@ -176,6 +177,7 @@ class InMemoryRateLimiter:
         current = self._counters.get(key, 0) + 1
         self._counters[key] = current
 
+        # TODO: 仅清理当前 IP 会导致单次访问的历史 IP 永久驻留内存并引发全表扫描, 需增加全局过期淘汰或容量上限.
         stale_keys = [k for k in self._counters if k[0] == client_ip and k[1] < window - 1]
         for k in stale_keys:
             del self._counters[k]
@@ -261,6 +263,8 @@ async def apply_security_middleware(request: Request, call_next: RequestResponse
             msg="服务器繁忙",
             headers={"Retry-After": str(config.concurrency_retry_after_seconds)},
         )
+    # TODO: except Exception 未捕获 CancelledError, 客户端断连会泄漏并发名额;
+    #   BaseHTTPMiddleware 下流中断也可能漏执行 background 释放, 应改用 finally 或纯 ASGI 中间件.
     try:
         response = await call_next(request)
     except Exception:

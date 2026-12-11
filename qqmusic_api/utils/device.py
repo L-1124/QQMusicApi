@@ -406,6 +406,7 @@ class DeviceManager:
         valid_fields = {f.name for f in fields(Device)}
         device_dict = {k: v for k, v in device.__dict__.items() if k in valid_fields}
         device_dict["version"] = device.version.__dict__
+        # TODO: 写盘前确保父目录已创建 (mkdir parents=True), 并考虑原子写入防止并发或崩溃损坏文件.
         await anyio_path.write_bytes(json.dumps(device_dict))
 
     async def get_device(self) -> Device:
@@ -414,6 +415,7 @@ class DeviceManager:
         Returns:
             Device: 当前 Client 绑定的设备对象.
         """
+        # TODO: 增加异步锁保护首次加载与生成流程, 避免并发请求生成多份随机设备指纹并竞争写盘.
         if self.device is not None:
             return self.device
 

@@ -85,6 +85,7 @@ class RadarRecommendResponse(Response):
         video_cards: 关联视频卡片数据.
     """
 
+    # TODO: 补充 default_factory=list, 否则上游返回空数组时 [*] 无匹配会触发 ValidationError.
     songs: list[Song] = Field(json_schema_extra={"jsonpath": "$.VecSongs[*].Track"})
     recommend_song_ids: list[int] = Field(validation_alias="RecommendSongIds")
     base_song_ids: list[int] = Field(validation_alias="BaseSongIds")
@@ -120,6 +121,7 @@ class RecommendSonglistResponse(Response):
         msg: 附加消息.
     """
 
+    # TODO: 补充 default_factory=list, 否则上游返回空数组时 [*] 无匹配会触发 ValidationError.
     songlists: list[RecommendSonglistItem] = Field(
         json_schema_extra={"jsonpath": "$.List[*].Playlist.basic"},
     )

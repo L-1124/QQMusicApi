@@ -15,4 +15,5 @@ jobs:
       - name: Run prek
         uses: j178/prek-action@v2
         with:
+          # TODO: 确认 pre-push 阶段已覆盖 ruff 与 ruff-format 检查.
           extra-args: --all-files --hook-stage pre-push

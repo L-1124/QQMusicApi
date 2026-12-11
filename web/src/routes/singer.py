@@ -40,6 +40,7 @@ ROUTES: tuple[WebRoute, ...] = (
         cache=PUBLIC_300,
     ),
     R(SingerApi.get_info, "/singer/{mid}/info", cache=PUBLIC_300),
+    # TODO: 补齐 SingerApi.get_mv_tag 路由.
     R(
         SingerApi.get_mv_list,
         "/singer/{mid}/mvs",

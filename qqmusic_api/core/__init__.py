@@ -12,6 +12,8 @@ from .endpoint import (
     http_endpoint,
 )
 from .engine import RequestCall, RequestEngine, RequestScope
+
+# TODO: 同步导出 SignatureRequiredError.
 from .exceptions import (
     ApiDataError,
     ApiException,

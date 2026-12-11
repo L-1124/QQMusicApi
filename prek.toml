@@ -39,6 +39,7 @@ hooks = [
 [[repos]]
 repo = "local"
 
+# TODO: checking.yaml 运行 pre-push 阶段, 需为 ruff 与 ruff-format 补充 pre-push stage 否则 CI 不会执行.
 [[repos.hooks]]
 id = "ruff"
 name = "ruff"
