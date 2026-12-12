@@ -269,21 +269,21 @@ class Song(Response):
     file: File
     pay: Pay
     interval: int
-    isonly: int
-    language: int
-    genre: int
-    index_cd: int
-    index_album: int
+    isonly: int = 0
+    language: int = 0
+    genre: int = 0
+    index_cd: int = 0
+    index_album: int = 0
     time_public: str = ""
-    status: int
-    label: str
-    bpm: int
-    ov: int
-    sa: int
-    es: str
+    status: int = 0
+    label: str = ""
+    bpm: int = 0
+    ov: int = 0
+    sa: int = 0
+    es: str = ""
     vs: list[str]
     vi: list[int]
-    vf: list[float]
+    vf: list[float] = Field(default_factory=list)
 
     def cover_url(self, size: CoverSize = 300) -> str:
         """获取歌曲封面链接.
