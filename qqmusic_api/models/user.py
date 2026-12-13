@@ -65,8 +65,11 @@ class UserCreatedSonglistResponse(Response):
     """
 
     total: int
-    playlists: list[UserPlaylistSummary] = Field(json_schema_extra={"jsonpath": "$.v_playlist[*]"})
-    deleted_ids: list[int] = Field(validation_alias="v_delTid")
+    playlists: list[UserPlaylistSummary] = Field(
+        default_factory=list,
+        json_schema_extra={"jsonpath": "$.v_playlist[*]"},
+    )
+    deleted_ids: list[int] = Field(default_factory=list, validation_alias="v_delTid")
     finished: bool = Field(validation_alias="bFinish")
 
 
@@ -126,9 +129,12 @@ class UserFavSonglistResponse(Response):
     total: int
     hasmore: int
     hide: bool
-    playlists: list[UserFavSonglistItem] = Field(json_schema_extra={"jsonpath": "$.v_list"})
-    deleted_ids: list[int] = Field(validation_alias="v_delTids")
-    failed_ids: list[int] = Field(validation_alias="v_failTids")
+    playlists: list[UserFavSonglistItem] = Field(
+        default_factory=list,
+        json_schema_extra={"jsonpath": "$.v_list"},
+    )
+    deleted_ids: list[int] = Field(default_factory=list, validation_alias="v_delTids")
+    failed_ids: list[int] = Field(default_factory=list, validation_alias="v_failTids")
 
 
 class UserFavAlbumItem(Album):
@@ -171,8 +177,11 @@ class UserFavAlbumResponse(Response):
     total: int
     hasmore: int
     hide: bool
-    albums: list[UserFavAlbumItem] = Field(json_schema_extra={"jsonpath": "$.v_list[*]"})
-    failed_album_ids: list[int] = Field(validation_alias="v_failAlbumId")
+    albums: list[UserFavAlbumItem] = Field(
+        default_factory=list,
+        json_schema_extra={"jsonpath": "$.v_list[*]"},
+    )
+    failed_album_ids: list[int] = Field(default_factory=list, validation_alias="v_failAlbumId")
 
 
 class UserInfoCard(Response):
