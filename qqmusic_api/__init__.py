@@ -23,7 +23,7 @@ from .core.exceptions import (
 from .core.versioning import Platform
 from .models.request import Credential
 
-__version__ = "0.9.0"
+__version__ = "0.9.1"
 
 __all__ = [
     "ApiDataError",
