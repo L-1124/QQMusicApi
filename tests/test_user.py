@@ -3,7 +3,12 @@
 import pytest
 
 from qqmusic_api import Client
-from qqmusic_api.models.user import UserFavMvResponse
+from qqmusic_api.models.user import (
+    UserCreatedSonglistResponse,
+    UserFavAlbumResponse,
+    UserFavMvResponse,
+    UserFavSonglistResponse,
+)
 
 
 async def test_get_homepage(client: Client) -> None:
@@ -120,6 +125,34 @@ def test_fav_mv_response_accepts_subcode_spellings(sub_code_key: str) -> None:
     """测试收藏 MV 响应兼容子返回码键名的两种大小写拼写."""
     result = UserFavMvResponse.model_validate({"code": 0, sub_code_key: 0, "msg": "", "mvlist": []})
     assert result.sub_code == 0
+
+
+def test_user_list_responses_accept_empty_or_omitted_lists() -> None:
+    """测试用户创建/收藏列表响应兼容空列表与上游省略列表字段."""
+    fav_album_omitted = UserFavAlbumResponse.model_validate(
+        {"number": 0, "hasmore": 0, "total": 0, "hide": False},
+    )
+    assert fav_album_omitted.albums == []
+    assert fav_album_omitted.failed_album_ids == []
+
+    fav_album_empty = UserFavAlbumResponse.model_validate(
+        {"number": 0, "hasmore": 0, "total": 0, "hide": False, "v_list": [], "v_failAlbumId": []},
+    )
+    assert fav_album_empty.albums == []
+    assert fav_album_empty.failed_album_ids == []
+
+    created_empty = UserCreatedSonglistResponse.model_validate(
+        {"total": 0, "bFinish": True, "v_playlist": []},
+    )
+    assert created_empty.playlists == []
+    assert created_empty.deleted_ids == []
+
+    fav_songlist_omitted = UserFavSonglistResponse.model_validate(
+        {"number": 0, "hasmore": 0, "total": 0, "hide": False},
+    )
+    assert fav_songlist_omitted.playlists == []
+    assert fav_songlist_omitted.deleted_ids == []
+    assert fav_songlist_omitted.failed_ids == []
 
 
 async def test_fav_songlist_with_login(authenticated_client: Client) -> None:
