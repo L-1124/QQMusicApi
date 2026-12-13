@@ -21,7 +21,7 @@ jobs:
           token: ${{ secrets.GH_TOKEN }}
       - name: Generate release body
         id: git-cliff
-        uses: orhun/git-cliff-action@f50e11560dce63f7c33227798f90b924471a88b5  # v4
+        uses: orhun/git-cliff-action@a9a95522b26fe6403f7bb24031f21fb573d0f5ff  # v4
         with:
           args: -vv --latest --strip all
 
