@@ -1,4 +1,24 @@
 
+## [[0.9.1](https://github.com/L-1124/QQMusicApi/compare/v0.9.0..v0.9.1)] - 2026-12-13
+
+### Bug 修复
+
+* **(changelog)** 显示贡献者的全部 PR 链接 ([52efca6](https://github.com/L-1124/QQMusicApi/commit/52efca62dd0cdac800828cccab3b5ddd86b31a66)) by [@L-1124](https://github.com/L-1124)
+* **(models)** 为用户创建/收藏列表响应模型的列表字段补充默认空列表 ([186122e](https://github.com/L-1124/QQMusicApi/commit/186122e60eead803e4f6ca8f52f8f335ae204301)) by [@120318](https://github.com/120318) in [#314](https://github.com/L-1124/QQMusicApi/pull/314)
+* **(models)** 为搜索响应模型字段补充默认值, 容忍上游字段裁剪 ([f607e19](https://github.com/L-1124/QQMusicApi/commit/f607e192c65e7ff982c85d05ded9630b1ebb064a)) by [@chongya369](https://github.com/chongya369) in [#313](https://github.com/L-1124/QQMusicApi/pull/313)
+
+### 文档更新
+
+* **(readme)** 新增 Rust 移植版链接 ([76c79f1](https://github.com/L-1124/QQMusicApi/commit/76c79f1438cc8d87b4d42d2bafcdef9fd8c50ec0)) by [@jinzhongjia](https://github.com/jinzhongjia) in [#311](https://github.com/L-1124/QQMusicApi/pull/311)
+
+### 贡献者
+
+* @L-1124
+* @120318 [#314](https://github.com/L-1124/QQMusicApi/pull/314)
+* @chongya369 [#313](https://github.com/L-1124/QQMusicApi/pull/313)
+* @jinzhongjia [#311](https://github.com/L-1124/QQMusicApi/pull/311)
+* @github-actions[bot]
+
 ## [[0.9.0](https://github.com/L-1124/QQMusicApi/compare/v0.8.2..v0.9.0)] - 2026-11-07
 
 ### Bug 修复
@@ -19,7 +39,7 @@
 ### 贡献者
 
 * @L-1124
-* @tianfangyetan1 [#307](https://github.com/L-1124/QQMusicApi/pull/307)
+* @tianfangyetan1 [#306](https://github.com/L-1124/QQMusicApi/pull/306) [#307](https://github.com/L-1124/QQMusicApi/pull/307)
 * @github-actions[bot]
 
 ## [[0.8.2](https://github.com/L-1124/QQMusicApi/compare/v0.8.1..v0.8.2)] - 2026-10-05
@@ -128,7 +148,7 @@
 
 ### 贡献者
 
-* @L-1124
+* @L-1124 [#303](https://github.com/L-1124/QQMusicApi/pull/303) [#304](https://github.com/L-1124/QQMusicApi/pull/304)
 * @github-actions[bot]
 
 ## [[0.7.3](https://github.com/L-1124/QQMusicApi/compare/v0.7.2..v0.7.3)] - 2026-09-13
@@ -168,7 +188,7 @@
 
 ### 贡献者
 
-* @L-1124
+* @L-1124 [#301](https://github.com/L-1124/QQMusicApi/pull/301)
 * @github-actions[bot]
 
 ## [[0.7.1](https://github.com/L-1124/QQMusicApi/compare/v0.7.0..v0.7.1)] - 2026-08-02
@@ -209,7 +229,7 @@
 
 ### 贡献者
 
-* @L-1124
+* @L-1124 [#299](https://github.com/L-1124/QQMusicApi/pull/299)
 * @mirkosalvato1-ctrl
 * @github-actions[bot]
 
@@ -322,7 +342,7 @@
 
 ### 贡献者
 
-* @L-1124
+* @L-1124 [#261](https://github.com/L-1124/QQMusicApi/pull/261) [#263](https://github.com/L-1124/QQMusicApi/pull/263) [#264](https://github.com/L-1124/QQMusicApi/pull/264) [#265](https://github.com/L-1124/QQMusicApi/pull/265) [#266](https://github.com/L-1124/QQMusicApi/pull/266) [#268](https://github.com/L-1124/QQMusicApi/pull/268)
 * @jinzhongjia [#269](https://github.com/L-1124/QQMusicApi/pull/269)
 * @github-actions[bot]
 * @renovate[bot]
@@ -405,7 +425,7 @@
 ### 贡献者
 
 * @L-1124
-* @jinzhongjia [#259](https://github.com/L-1124/QQMusicApi/pull/259)
+* @jinzhongjia [#258](https://github.com/L-1124/QQMusicApi/pull/258) [#259](https://github.com/L-1124/QQMusicApi/pull/259)
 * @github-actions[bot]
 
 ## [[0.6.2](https://github.com/L-1124/QQMusicApi/compare/v0.6.1..v0.6.2)] - 2026-06-08
@@ -471,7 +491,7 @@
 
 ### 贡献者
 
-* @L-1124
+* @L-1124 [#247](https://github.com/L-1124/QQMusicApi/pull/247)
 * @github-actions[bot]
 
 ## [[0.5.3](https://github.com/L-1124/QQMusicApi/compare/v0.5.2..v0.5.3)] - 2026-05-01
@@ -490,7 +510,7 @@
 
 ### 贡献者
 
-* @L-1124
+* @L-1124 [#245](https://github.com/L-1124/QQMusicApi/pull/245)
 * @Copilot [#242](https://github.com/L-1124/QQMusicApi/pull/242)
 * @github-actions[bot]
 
@@ -535,8 +555,8 @@
 
 ### 贡献者
 
-* @L-1124
-* @renovate[bot] [#238](https://github.com/L-1124/QQMusicApi/pull/238)
+* @L-1124 [#235](https://github.com/L-1124/QQMusicApi/pull/235) [#237](https://github.com/L-1124/QQMusicApi/pull/237)
+* @renovate[bot] [#221](https://github.com/L-1124/QQMusicApi/pull/221) [#231](https://github.com/L-1124/QQMusicApi/pull/231) [#232](https://github.com/L-1124/QQMusicApi/pull/232) [#236](https://github.com/L-1124/QQMusicApi/pull/236) [#238](https://github.com/L-1124/QQMusicApi/pull/238)
 * @github-actions[bot]
 
 ## [[0.5.0](https://github.com/L-1124/QQMusicApi/compare/v0.4.1..v0.5.0)] - 2026-04-02
@@ -618,7 +638,7 @@
 
 ### 贡献者
 
-* @L-1124
+* @L-1124 [#226](https://github.com/L-1124/QQMusicApi/pull/226)
 * @github-actions[bot]
 
 ## [[0.4.1](https://github.com/L-1124/QQMusicApi/compare/v0.4.0..v0.4.1)] - 2025-12-28
@@ -657,8 +677,8 @@
 ### 贡献者
 
 * @github-actions[bot]
-* @L-1124
-* @jinzhongjia [#219](https://github.com/L-1124/QQMusicApi/pull/219)
+* @L-1124 [#218](https://github.com/L-1124/QQMusicApi/pull/218)
+* @jinzhongjia [#217](https://github.com/L-1124/QQMusicApi/pull/217) [#219](https://github.com/L-1124/QQMusicApi/pull/219)
 * @renovate[bot] [#190](https://github.com/L-1124/QQMusicApi/pull/190)
 
 ## [[0.3.6](https://github.com/L-1124/QQMusicApi/compare/v0.3.5..v0.3.6)] - 2025-08-22
@@ -687,7 +707,7 @@
 
 * @github-actions[bot]
 * @L-1124
-* @renovate[bot] [#188](https://github.com/L-1124/QQMusicApi/pull/188)
+* @renovate[bot] [#169](https://github.com/L-1124/QQMusicApi/pull/169) [#174](https://github.com/L-1124/QQMusicApi/pull/174) [#184](https://github.com/L-1124/QQMusicApi/pull/184) [#185](https://github.com/L-1124/QQMusicApi/pull/185) [#186](https://github.com/L-1124/QQMusicApi/pull/186) [#187](https://github.com/L-1124/QQMusicApi/pull/187) [#188](https://github.com/L-1124/QQMusicApi/pull/188) [#189](https://github.com/L-1124/QQMusicApi/pull/189)
 
 ## [[0.3.5](https://github.com/L-1124/QQMusicApi/compare/v0.3.4..v0.3.5)] - 2025-07-29
 
@@ -710,9 +730,9 @@
 
 * @github-actions[bot]
 * @L-1124
-* @renovate[bot] [#167](https://github.com/L-1124/QQMusicApi/pull/167)
+* @renovate[bot] [#152](https://github.com/L-1124/QQMusicApi/pull/152) [#153](https://github.com/L-1124/QQMusicApi/pull/153) [#154](https://github.com/L-1124/QQMusicApi/pull/154) [#155](https://github.com/L-1124/QQMusicApi/pull/155) [#156](https://github.com/L-1124/QQMusicApi/pull/156) [#157](https://github.com/L-1124/QQMusicApi/pull/157) [#158](https://github.com/L-1124/QQMusicApi/pull/158) [#159](https://github.com/L-1124/QQMusicApi/pull/159) [#166](https://github.com/L-1124/QQMusicApi/pull/166) [#167](https://github.com/L-1124/QQMusicApi/pull/167) [#168](https://github.com/L-1124/QQMusicApi/pull/168) [#170](https://github.com/L-1124/QQMusicApi/pull/170) [#171](https://github.com/L-1124/QQMusicApi/pull/171)
 * @aynakeya [#178](https://github.com/L-1124/QQMusicApi/pull/178)
-* @Aas-ee [#164](https://github.com/L-1124/QQMusicApi/pull/164)
+* @Aas-ee [#161](https://github.com/L-1124/QQMusicApi/pull/161) [#164](https://github.com/L-1124/QQMusicApi/pull/164)
 
 ## [[0.3.4](https://github.com/L-1124/QQMusicApi/compare/v0.3.3..v0.3.4)] - 2025-03-20
 
@@ -735,7 +755,7 @@
 * @github-actions[bot]
 * @L-1124
 * @aurora0x27 [#151](https://github.com/L-1124/QQMusicApi/pull/151)
-* @renovate[bot] [#142](https://github.com/L-1124/QQMusicApi/pull/142)
+* @renovate[bot] [#142](https://github.com/L-1124/QQMusicApi/pull/142) [#145](https://github.com/L-1124/QQMusicApi/pull/145)
 
 ## [[0.3.3](https://github.com/L-1124/QQMusicApi/compare/v0.3.2..v0.3.3)] - 2025-03-15
 
@@ -763,7 +783,7 @@
 
 * @github-actions[bot]
 * @L-1124
-* @liuhangbin [#147](https://github.com/L-1124/QQMusicApi/pull/147)
+* @liuhangbin [#144](https://github.com/L-1124/QQMusicApi/pull/144) [#147](https://github.com/L-1124/QQMusicApi/pull/147)
 
 ## [[0.3.2](https://github.com/L-1124/QQMusicApi/compare/v0.3.1..v0.3.2)] - 2025-03-02
 
@@ -805,7 +825,7 @@
 
 * @L-1124
 * @github-actions[bot]
-* @renovate[bot] [#132](https://github.com/L-1124/QQMusicApi/pull/132)
+* @renovate[bot] [#121](https://github.com/L-1124/QQMusicApi/pull/121) [#122](https://github.com/L-1124/QQMusicApi/pull/122) [#123](https://github.com/L-1124/QQMusicApi/pull/123) [#132](https://github.com/L-1124/QQMusicApi/pull/132) [#137](https://github.com/L-1124/QQMusicApi/pull/137) [#138](https://github.com/L-1124/QQMusicApi/pull/138) [#139](https://github.com/L-1124/QQMusicApi/pull/139)
 * @liuhangbin [#140](https://github.com/L-1124/QQMusicApi/pull/140)
 
 ## [[0.3.0](https://github.com/L-1124/QQMusicApi/compare/v0.2.2..v0.3.0)] - 2025-02-23
@@ -838,11 +858,11 @@
 
 ### 贡献者
 
-* @L-1124
+* @L-1124 [#110](https://github.com/L-1124/QQMusicApi/pull/110)
 * @github-actions[bot]
-* @liuhangbin [#135](https://github.com/L-1124/QQMusicApi/pull/135)
+* @liuhangbin [#127](https://github.com/L-1124/QQMusicApi/pull/127) [#129](https://github.com/L-1124/QQMusicApi/pull/129) [#135](https://github.com/L-1124/QQMusicApi/pull/135)
 * @liguobao [#124](https://github.com/L-1124/QQMusicApi/pull/124)
-* @renovate[bot] [#118](https://github.com/L-1124/QQMusicApi/pull/118)
+* @renovate[bot] [#101](https://github.com/L-1124/QQMusicApi/pull/101) [#102](https://github.com/L-1124/QQMusicApi/pull/102) [#103](https://github.com/L-1124/QQMusicApi/pull/103) [#104](https://github.com/L-1124/QQMusicApi/pull/104) [#107](https://github.com/L-1124/QQMusicApi/pull/107) [#111](https://github.com/L-1124/QQMusicApi/pull/111) [#113](https://github.com/L-1124/QQMusicApi/pull/113) [#114](https://github.com/L-1124/QQMusicApi/pull/114) [#115](https://github.com/L-1124/QQMusicApi/pull/115) [#116](https://github.com/L-1124/QQMusicApi/pull/116) [#117](https://github.com/L-1124/QQMusicApi/pull/117) [#118](https://github.com/L-1124/QQMusicApi/pull/118) [#119](https://github.com/L-1124/QQMusicApi/pull/119) [#120](https://github.com/L-1124/QQMusicApi/pull/120)
 
 ## [[0.2.2](https://github.com/L-1124/QQMusicApi/compare/v0.2.1..v0.2.2)] - 2025-01-25
 
@@ -873,7 +893,7 @@
 
 * @L-1124
 * @github-actions[bot]
-* @renovate[bot] [#99](https://github.com/L-1124/QQMusicApi/pull/99)
+* @renovate[bot] [#99](https://github.com/L-1124/QQMusicApi/pull/99) [#100](https://github.com/L-1124/QQMusicApi/pull/100)
 
 ## [[0.2.0](https://github.com/L-1124/QQMusicApi/compare/v0.1.11..v0.2.0)] - 2024-12-28
 
@@ -903,9 +923,9 @@
 
 ### 贡献者
 
-* @L-1124
-* @github-actions[bot]
-* @renovate[bot] [#91](https://github.com/L-1124/QQMusicApi/pull/91)
+* @L-1124 [#78](https://github.com/L-1124/QQMusicApi/pull/78) [#87](https://github.com/L-1124/QQMusicApi/pull/87)
+* @github-actions[bot] [#76](https://github.com/L-1124/QQMusicApi/pull/76)
+* @renovate[bot] [#81](https://github.com/L-1124/QQMusicApi/pull/81) [#84](https://github.com/L-1124/QQMusicApi/pull/84) [#85](https://github.com/L-1124/QQMusicApi/pull/85) [#86](https://github.com/L-1124/QQMusicApi/pull/86) [#89](https://github.com/L-1124/QQMusicApi/pull/89) [#91](https://github.com/L-1124/QQMusicApi/pull/91) [#92](https://github.com/L-1124/QQMusicApi/pull/92) [#93](https://github.com/L-1124/QQMusicApi/pull/93) [#95](https://github.com/L-1124/QQMusicApi/pull/95)
 
 ## [[0.1.11](https://github.com/L-1124/QQMusicApi/compare/v0.1.10..v0.1.11)] - 2024-11-10
 
@@ -930,7 +950,7 @@
 
 ### 贡献者
 
-* @L-1124
+* @L-1124 [#72](https://github.com/L-1124/QQMusicApi/pull/72) [#73](https://github.com/L-1124/QQMusicApi/pull/73)
 * @github-actions[bot] [#74](https://github.com/L-1124/QQMusicApi/pull/74)
 
 ## [[0.1.9](https://github.com/L-1124/QQMusicApi/compare/v0.1.8..v0.1.9)] - 2024-10-26
@@ -960,7 +980,7 @@
 
 ### 贡献者
 
-* @L-1124
+* @L-1124 [#67](https://github.com/L-1124/QQMusicApi/pull/67)
 * @github-actions[bot]
 
 ## [[0.1.8](https://github.com/L-1124/QQMusicApi/compare/v0.1.7..v0.1.8)] - 2024-10-05
@@ -979,7 +999,7 @@
 
 ### 贡献者
 
-* @L-1124
+* @L-1124 [#58](https://github.com/L-1124/QQMusicApi/pull/58) [#59](https://github.com/L-1124/QQMusicApi/pull/59) [#60](https://github.com/L-1124/QQMusicApi/pull/60) [#61](https://github.com/L-1124/QQMusicApi/pull/61) [#62](https://github.com/L-1124/QQMusicApi/pull/62) [#64](https://github.com/L-1124/QQMusicApi/pull/64)
 
 ## [[0.1.7](https://github.com/L-1124/QQMusicApi/compare/v0.1.6..v0.1.7)] - 2024-09-15
 
@@ -995,7 +1015,7 @@
 
 ### 贡献者
 
-* @L-1124 [#57](https://github.com/L-1124/QQMusicApi/pull/57)
+* @L-1124 [#51](https://github.com/L-1124/QQMusicApi/pull/51) [#54](https://github.com/L-1124/QQMusicApi/pull/54) [#55](https://github.com/L-1124/QQMusicApi/pull/55) [#56](https://github.com/L-1124/QQMusicApi/pull/56) [#57](https://github.com/L-1124/QQMusicApi/pull/57)
 
 ## [[0.1.6](https://github.com/L-1124/QQMusicApi/compare/v0.1.5..v0.1.6)] - 2024-08-25
 
@@ -1018,7 +1038,7 @@
 
 ### 贡献者
 
-* @L-1124 [#48](https://github.com/L-1124/QQMusicApi/pull/48)
+* @L-1124 [#42](https://github.com/L-1124/QQMusicApi/pull/42) [#47](https://github.com/L-1124/QQMusicApi/pull/47) [#48](https://github.com/L-1124/QQMusicApi/pull/48)
 
 ## [[0.1.5](https://github.com/L-1124/QQMusicApi/compare/v0.1.4..v0.1.5)] - 2024-08-03
 
@@ -1048,7 +1068,7 @@
 
 ### 贡献者
 
-* @L-1124 [#41](https://github.com/L-1124/QQMusicApi/pull/41)
+* @L-1124 [#39](https://github.com/L-1124/QQMusicApi/pull/39) [#40](https://github.com/L-1124/QQMusicApi/pull/40) [#41](https://github.com/L-1124/QQMusicApi/pull/41)
 
 ## [[0.1.3](https://github.com/L-1124/QQMusicApi/compare/v0.1.2..v0.1.3)] - 2024-07-27
 
@@ -1062,7 +1082,7 @@
 
 ### 贡献者
 
-* @L-1124
+* @L-1124 [#35](https://github.com/L-1124/QQMusicApi/pull/35) [#36](https://github.com/L-1124/QQMusicApi/pull/36) [#38](https://github.com/L-1124/QQMusicApi/pull/38)
 
 ## [[0.1.2](https://github.com/L-1124/QQMusicApi/compare/v0.1.1..v0.1.2)] - 2024-07-21
 
@@ -1095,7 +1115,7 @@
 
 ### 贡献者
 
-* @L-1124 [#34](https://github.com/L-1124/QQMusicApi/pull/34)
+* @L-1124 [#22](https://github.com/L-1124/QQMusicApi/pull/22) [#24](https://github.com/L-1124/QQMusicApi/pull/24) [#25](https://github.com/L-1124/QQMusicApi/pull/25) [#29](https://github.com/L-1124/QQMusicApi/pull/29) [#30](https://github.com/L-1124/QQMusicApi/pull/30) [#31](https://github.com/L-1124/QQMusicApi/pull/31) [#32](https://github.com/L-1124/QQMusicApi/pull/32) [#33](https://github.com/L-1124/QQMusicApi/pull/33) [#34](https://github.com/L-1124/QQMusicApi/pull/34)
 
 ## [[0.1.1](https://github.com/L-1124/QQMusicApi/compare/v0.1.0..v0.1.1)] - 2024-07-14
 
@@ -1126,7 +1146,7 @@
 
 ### 贡献者
 
-* @L-1124 [#21](https://github.com/L-1124/QQMusicApi/pull/21)
+* @L-1124 [#13](https://github.com/L-1124/QQMusicApi/pull/13) [#14](https://github.com/L-1124/QQMusicApi/pull/14) [#15](https://github.com/L-1124/QQMusicApi/pull/15) [#19](https://github.com/L-1124/QQMusicApi/pull/19) [#20](https://github.com/L-1124/QQMusicApi/pull/20) [#21](https://github.com/L-1124/QQMusicApi/pull/21)
 
 ## [0.1.0] - 2024-06-07
 
@@ -1154,4 +1174,4 @@
 
 ### 贡献者
 
-* @L-1124
+* @L-1124 [#10](https://github.com/L-1124/QQMusicApi/pull/10) [#11](https://github.com/L-1124/QQMusicApi/pull/11) [#12](https://github.com/L-1124/QQMusicApi/pull/12)
